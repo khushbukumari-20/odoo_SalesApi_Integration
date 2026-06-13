@@ -1,0 +1,38 @@
+
+
+<?xml version="1.0" encoding="utf-8"?>
+
+
+<odoo>
+    <!-- Tree view -->
+    <record id="view_wispy_api_log_tree" model="ir.ui.view">
+        <field name="name">wispy.api.log.tree</field>
+        <field name="model">wispy.api.log</field>
+        <field name="arch" type="xml">
+            <tree string="API Logs">
+                <field name="sales_order_id"/>
+                <field name="status"/>
+                <field name="payload_sent"/>
+                <field name="response_received"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="view_wispy_api_log_form" model="ir.ui.view">
+        <field name="name">wispy.api.log.form</field>
+        <field name="model">wispy.api.log</field>
+        <field name="arch" type="xml">
+            <form string="API Log">
+                <sheet>
+                    <group>
+                        <field name="sales_order_id"/>
+                        <field name="status"/>
+                        <field name="payload_sent"/>
+                        <field name="response_received"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

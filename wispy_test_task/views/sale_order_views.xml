@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_form_inherit_wispy" model="ir.ui.view">
+        <field name="name">sale.order.form.wispy</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Add the field after 'partner_id' -->
+            <field name="partner_id" position="after">
+                <field name="x_test_api_status"/>
+            </field>
+
+            <!-- Add the button under the 'payment ' field -->
+            <field name="payment_term_id" position="after">
+                <button name="action_test_api_call"
+                        type="object"
+                        string="Test API Call"
+                        class="btn-primary"/>
+            </field>
+
+            <!-- Add Smart button in the header -->
+            <header position="inside">
+                <button name="action_view_api_logs"
+                        type="object"
+                        string="API Logs"
+                        class="oe_stat_button"
+                        icon="fa-list"/>
+            </header>
+
+
+        </field>
+    </record>
+</odoo>
